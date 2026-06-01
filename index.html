@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Duque de Dezenas Premium</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#001b44,#002b6d,#004aad);
+color:#fff;
+padding:20px;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+}
+
+h1{
+text-align:center;
+color:#ffd700;
+font-size:40px;
+}
+
+.painel{
+background:#0b1635;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+box-shadow:0 0 15px rgba(0,0,0,.4);
+}
+
+input{
+width:100%;
+padding:15px;
+font-size:18px;
+border:none;
+border-radius:10px;
+margin-bottom:10px;
+box-sizing:border-box;
+}
+
+button{
+width:100%;
+padding:15px;
+font-size:18px;
+font-weight:bold;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:#00c853;
+color:#fff;
+}
+
+button:hover{
+background:#00a844;
+}
+
+.estatisticas{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:10px;
+margin-top:20px;
+}
+
+.box{
+background:#111827;
+padding:15px;
+border-radius:12px;
+text-align:center;
+font-weight:bold;
+}
+
+.lista{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+margin-top:20px;
+}
+
+.duque{
+background:#0f172a;
+padding:12px;
+border-radius:10px;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+border-left:5px solid #22c55e;
+}
+
+.acerto{
+background:#15803d;
+}
+
+@media(max-width:700px){
+.lista{
+grid-template-columns:1fr;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>DUQUE DE DEZENAS</h1>
+
+<div class="painel">
+
+<input
+id="dezenas"
+placeholder="Digite 8 dezenas: 17 54 56 89 23 45 67 90">
+
+<button onclick="gerarDuques()">
+GERAR 56 DUQUES
+</button>
+
+</div>
+
+<div class="painel">
+
+<input
+id="resultado"
+placeholder="Resultado: 17 54 56 89 23">
+
+<button onclick="conferir()">
+CONFERIR RESULTADO
+</button>
+
+</div>
+
+<div class="estatisticas">
+
+<div class="box">
+Total<br>
+<span id="totalDuques">0</span>
+</div>
+
+<div class="box">
+Acertos<br>
+<span id="acertos">0</span>
+</div>
+
+<div class="box">
+Máximo<br>
+<span id="maximo">20</span>
+</div>
+
+<div class="box">
+Aproveitamento<br>
+<span id="percentual">0%</span>
+</div>
+
+</div>
+
+<div class="lista" id="lista"></div>
+
+</div>
+
+<script>
+
+let duques=[];
+
+function gerarDuques(){
+
+let entrada=
+document.getElementById("dezenas")
+.value.trim();
+
+let nums=
+entrada.split(/\s+/);
+
+if(nums.length!==8){
+alert("Digite exatamente 8 dezenas.");
+return;
+}
+
+duques=[];
+
+for(let i=0;i<nums.length;i++){
+
+for(let j=0;j<nums.length;j++){
+
+if(i!==j){
+
+duques.push(
+nums[i]+"-"+nums[j]
+);
+
+}
+
+}
+
+}
+
+let html="";
+
+for(let i=0;i<duques.length;i++){
+
+html+=`
+<div class="duque" id="d${i}">
+${duques[i]}
+</div>
+`;
+
+}
+
+document.getElementById("lista")
+.innerHTML=html;
+
+document.getElementById("totalDuques")
+.innerText=duques.length;
+
+}
+
+function conferir(){
+
+let resultado=
+document.getElementById("resultado")
+.value.trim()
+.split(/\s+/);
+
+if(resultado.length!==5){
+
+alert("Digite 5 dezenas.");
+return;
+
+}
+
+let acertos=0;
+
+for(let i=0;i<duques.length;i++){
+
+let partes=
+duques[i].split("-");
+
+let box=
+document.getElementById("d"+i);
+
+box.classList.remove("acerto");
+
+if(
+resultado.includes(partes[0]) &&
+resultado.includes(partes[1])
+){
+
+box.classList.add("acerto");
+acertos++;
+
+}
+
+}
+
+let percentual=
+((acertos/duques.length)*100)
+.toFixed(1);
+
+document.getElementById("acertos")
+.innerText=acertos;
+
+document.getElementById("percentual")
+.innerText=percentual+"%";
+
+document.getElementById("maximo")
+.innerText="20";
+
+}
+
+</script>
+
+</body>
+</html>
